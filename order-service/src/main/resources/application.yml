@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: order-service
+
+server:
+  port: 8080
+
+service:
+  name: order-service
+  version: 1.0.0
+  environment: local
+
+otel:
+  jaeger:
+    endpoint: http://localhost:14250
+  metrics:
+    endpoint: http://localhost:4317
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
